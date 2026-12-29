@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AXIORETH Agentic Audit &amp; Telemetry Lab — Open Agentic Web</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="eyebrow">AXIORETH LTD · Open Agentic Web Challenge · Zero-GPU Deterministic AI</div>
+      <h1>AXIORETH Agentic Audit &amp; Telemetry Lab</h1>
+      <p class="lead">
+        A browser-native Open Agentic Web node combining a 3-agent Neuro SAN network with deterministic CPU anomaly detection,
+        split-conformal 3-tier risk triage (Auto-Approve · Analyst Review · Escalate), and Web Crypto SHA-256 audit receipts.
+      </p>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val">8.33M obs/s</div>
+          <div class="metric-lbl">Batched single-core CPU throughput on NAB (0.12 µs/obs)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">0.9982 PR-AUC</div>
+          <div class="metric-lbl">UCI Robot Execution Failures (0.40 µs/trajectory)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">322,669 obs</div>
+          <div class="metric-lbl">Documented public benchmark observations (v1.3.2 MIT)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">8,766 daily</div>
+          <div class="metric-lbl">NASA POWER readings across 6 UK/EU agricultural regions</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="workbench-heading">
+      <h2 id="workbench-heading">1. Live Deterministic CPU Triage Workbench (Zero API Key Needed)</h2>
+      <p class="sub">Runs split-conformal anomaly scoring directly on your CPU. Every button calls the exact same page operations exposed to the Open Agentic Web agents below.</p>
+      <div class="controls">
+        <div class="field">
+          <label for="preset-select">Operational Scenario Preset</label>
+          <select id="preset-select"></select>
+        </div>
+        <div class="field">
+          <label for="alpha-input">Conformal α</label>
+          <input id="alpha-input" type="number" step="0.01" min="0.01" max="0.49" value="0.10" style="width:92px">
+        </div>
+        <div class="field" style="flex:1; min-width:220px;">
+          <label for="custom-values">Or paste custom numeric stream (comma-separated)</label>
+          <input id="custom-values" type="text" placeholder="e.g. 4.1, 4.3, 4.0, 4.2, 4.4, 4.1, 19.8, 4.2, 31.5">
+        </div>
+        <button id="run-triage-btn" class="btn-primary" type="button">Run CPU Triage</button>
+        <button id="stage-btn" class="btn-secondary" type="button">Stage to Audit Queue</button>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi"><span>Auto-Approve</span><strong id="cnt-auto">—</strong></div>
+        <div class="kpi"><span>Analyst Review</span><strong id="cnt-review">—</strong></div>
+        <div class="kpi"><span>Escalate</span><strong id="cnt-escalate">—</strong></div>
+        <div class="kpi"><span>Browser CPU Time</span><strong id="cnt-latency">—</strong></div>
+        <div class="kpi"><span>Page State</span><strong id="state-version">v1</strong></div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="triage-chart" viewBox="0 0 720 210" width="100%" height="210" role="img" aria-label="Anomaly triage stream chart"></svg>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Index</th><th>Value</th><th>Robust Z</th><th>Conformal p</th><th>Confidence</th><th>3-Tier Decision</th></tr>
+        </thead>
+        <tbody id="triage-table-body"></tbody>
+      </table>
+      <p id="ui-status" class="ui-status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="receipt-heading">
+      <h2 id="receipt-heading">2. Audit Queue &amp; Cryptographic SHA-256 Receipts</h2>
+      <p class="sub">Commit staged triage batches with an irreversible Web Crypto SHA-256 digest (visitor-confirmed when triggered by an agent).</p>
+      <div class="controls">
+        <div class="field">
+          <label for="auditor-name">Auditor Name</label>
+          <input id="auditor-name" type="text" value="Bilal Razzaq">
+        </div>
+        <button id="sign-receipt-btn" class="btn-primary" type="button">Commit SHA-256 Receipt</button>
+      </div>
+      <div class="two-col">
+        <div>
+          <strong>Staged Audit Queue</strong>
+          <ul id="queue-list" class="ledger"></ul>
+        </div>
+        <div>
+          <strong>Committed Cryptographic Receipts</strong>
+          <ul id="receipt-list" class="ledger"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="bench-heading">
+      <h2 id="bench-heading">3. Verified Public Benchmark Explorer (Including Honest Limits)</h2>
+      <p class="sub">Measured public datasets only — including German Credit where classical baselines still lead AXIORETH.</p>
+      <div class="controls">
+        <div class="field">
+          <label for="benchmark-select">Select Verified Benchmark</label>
+          <select id="benchmark-select"></select>
+        </div>
+      </div>
+      <p id="benchmark-summary" class="sub"></p>
+      <table>
+        <thead>
+          <tr><th>Method</th><th>PR-AUC</th><th>ROC-AUC</th><th>Latency</th><th>Throughput</th><th>Verified Note</th></tr>
+        </thead>
+        <tbody id="benchmark-body"></tbody>
+      </table>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">4. Open Agentic Web 3-Agent Network (BYOK / Otari / OpenRouter)</h2>
+      <p class="sub">
+        Powered by the Open Agentic Web browser runtime (<code>agent-manifest.json</code> + <code>axioreth_audit_lab.network.json</code> + <code>site-actions.js</code>).
+        Includes 3 collaborating agents: <code>axioreth_lab_assistant</code>, <code>benchmark_auditor</code>, and <code>triage_operator</code>.
+        Your messages go only to the LLM provider you configure; irreversible receipt commits require your explicit confirmation.
+      </p>
+      <p id="assistant-status" role="status">Connecting the Open Agentic Web runtime…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-tools">
+          <div data-ns-slot="agents"></div>
+          <details class="assistant-settings">
+            <summary>⚙ AI model settings (BYOK / Otari / OpenRouter)</summary>
+            <div data-ns-slot="settings"></div>
+          </details>
+        </div>
+        <div data-ns-slot="chat"></div>
+      </div>
+    </section>
+
+    <footer>
+      AXIORETH LTD (UK Company No. 17652441) · Pre-revenue AI research company ·
+      <a href="https://axioreth.com/research" target="_blank" rel="noopener">axioreth.com/research</a> ·
+      <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a> ·
+      <a href="./axioreth_audit_lab.network.json" target="_blank" rel="noopener">network.json</a>
+    </footer>
+  </div>
+</body>
+</html>

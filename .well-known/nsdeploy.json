@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "axioreth_audit_lab",
+      "front_man": "axioreth_lab_assistant",
+      "aliases": [
+        "axioreth_audit_lab",
+        "axioreth_lab_assistant"
+      ],
+      "url": "axioreth_audit_lab"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

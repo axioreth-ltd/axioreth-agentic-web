@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "axioreth_audit_lab",
+  "front_man": "axioreth_lab_assistant",
+  "available": false,
+  "reason": "This is a static Open Agentic Web bundle hosted on GitHub Pages."
+}
