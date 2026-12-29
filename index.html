@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AXIORETH Agentic Audit &amp; Telemetry Lab — Open Agentic Web</title>
+  <title>AXIORETH Claims Triage Desk — Open Agentic Web</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="assistant.css">
   <script type="module" src="script.js"></script>
@@ -12,154 +12,105 @@
 <body>
   <div class="container">
     <header class="hero">
-      <div class="eyebrow">Open Agentic Web Challenge · AXIORETH Audit &amp; Telemetry Lab · Private-by-Design Browser Agents</div>
-      <h1>Spot Costly Anomalies on an Ordinary Processor — With Three Browser Agents</h1>
+      <div class="eyebrow">AXIORETH Claims Triage Desk · For Insurance Claims Handlers &amp; SIU Analysts · Open Agentic Web</div>
+      <h1>Triage Insurance Claim Batches in Seconds — With Linked Open Agentic Web Agents</h1>
       <p class="lead">
-        Teams reviewing insurance claims, sensor streams, or server logs shouldn't have to upload sensitive records to a third-party server just to triage alerts.
-        This Open Agentic Website runs a 3-agent network right in your browser: it flags unusual readings locally, shows how confident each flag is,
-        sorts records into <strong>Auto-Approve</strong>, <strong>Review</strong>, or <strong>Escalate</strong>, and locks a tamper-evident <strong>SHA-256 audit receipt</strong>.
+        Upload any claims CSV to sort routine payouts from high-risk anomalies (<strong>Auto-Approve</strong>, <strong>Analyst Review</strong>, <strong>Escalate</strong>),
+        consult our linked UK SIU Guidelines agentic node, and lock escalated batches into a verifiable <strong>SHA-256 hash-chained audit log</strong>.
       </p>
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <div class="metric-val">8.33M / sec</div>
-          <div class="metric-lbl">Batched single-core CPU speed on Numenta NAB (0.12 µs/reading)</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val">0.9982 PR-AUC</div>
-          <div class="metric-lbl">UCI Robot Execution Failures (0.40 µs/run)</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val">322,669</div>
-          <div class="metric-lbl">Documented public benchmark readings (MIT, v1.3.2)</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val">8,766 daily</div>
-          <div class="metric-lbl">NASA POWER readings across 6 UK &amp; EU farm regions</div>
-        </div>
+      <div class="stat-row">
+        <div class="stat-pill"><strong>£1.34B UK Fraud (2025)</strong><span>Detected by UK insurers, +14% vs £1.18B in 2024 (ABI)</span></div>
+        <div class="stat-pill"><strong>95% of UK Financial Firms</strong><span>Reported rising compliance screening costs in 2023 (LexisNexis)</span></div>
+        <div class="stat-pill"><strong>8.33M obs/s (Python Core)</strong><span>Batched 1-core CPU on 321,206 NAB readings (0.12 µs vs 7.63 µs Isolation Forest)</span></div>
       </div>
     </header>
 
-    <section class="card" aria-labelledby="workbench-heading">
-      <h2 id="workbench-heading">1. Live Browser Anomaly Triage <span class="example-pill">Presets = Illustrative Example Data</span></h2>
-      <p class="sub">Pick an illustrative example stream (synthetic demo numbers, not customer records) or paste your own numbers. Every calculation runs locally on your CPU and shares the exact actions our agents call.</p>
-      <div class="controls">
-        <div class="field">
-          <label for="preset-select">Illustrative Example Stream</label>
-          <select id="preset-select"></select>
+    <section class="card" aria-labelledby="triage-heading">
+      <h2 id="triage-heading">1. Claims Batch Triage Workbench (CSV Upload + Browser Scoring)</h2>
+      <p class="sub" id="batch-source-label">Illustrative Sample Claims CSV (30 synthetic claims — not real policyholders)</p>
+      <div class="toolbar">
+        <label class="file-btn" for="csv-file">Upload Claims CSV<input id="csv-file" type="file" accept=".csv,text/csv" style="display:none"></label>
+        <button id="load-sample-btn" class="btn-secondary" type="button">Load Illustrative Sample CSV (30 synthetic claims)</button>
+        <button id="export-csv-btn" class="btn-secondary" type="button">Export Triaged CSV</button>
+        <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn-tab active" type="button" data-filter-tier="ALL">All</button>
+          <button class="btn-tab" type="button" data-filter-tier="ESCALATE">Escalate</button>
+          <button class="btn-tab" type="button" data-filter-tier="ANALYST_REVIEW">Analyst Review</button>
+          <button class="btn-tab" type="button" data-filter-tier="AUTO_APPROVE">Auto-Approve</button>
         </div>
-        <div class="field">
-          <label for="alpha-input">Alert sensitivity</label>
-          <input id="alpha-input" type="number" step="0.01" min="0.01" max="0.49" value="0.10" style="width:92px">
-        </div>
-        <div class="field" style="flex:1; min-width:220px;">
-          <label for="custom-values">Or paste your own numbers (comma-separated)</label>
-          <input id="custom-values" type="text" placeholder="e.g. 4.1, 4.3, 4.0, 4.2, 4.4, 4.1, 19.8, 4.2, 31.5">
-        </div>
-        <button id="run-triage-btn" class="btn-primary" type="button">Run Local Check</button>
-        <button id="stage-btn" class="btn-secondary" type="button">Stage to Audit Queue</button>
       </div>
       <div class="kpi-strip">
-        <div class="kpi"><span>Auto-Approve</span><strong id="cnt-auto">—</strong></div>
-        <div class="kpi"><span>Analyst Review</span><strong id="cnt-review">—</strong></div>
-        <div class="kpi"><span>Escalate</span><strong id="cnt-escalate">—</strong></div>
-        <div class="kpi"><span>Local CPU Time</span><strong id="cnt-latency">—</strong></div>
-        <div class="kpi"><span>Page State</span><strong id="state-version">v1</strong></div>
+        <div class="kpi"><span>Claims Loaded</span><strong id="kpi-total">—</strong></div>
+        <div class="kpi"><span>Escalate (SIU)</span><strong id="kpi-escalate">—</strong></div>
+        <div class="kpi"><span>Analyst Review</span><strong id="kpi-review">—</strong></div>
+        <div class="kpi"><span>Auto-Approve</span><strong id="kpi-auto">—</strong></div>
+        <div class="kpi"><span>Escalated Exposure</span><strong id="kpi-exposure">—</strong></div>
+        <div class="kpi"><span>State Version</span><strong id="kpi-version">v1</strong></div>
       </div>
       <div class="chart-wrap">
-        <svg id="triage-chart" viewBox="0 0 720 200" width="100%" height="200" role="img" aria-label="Anomaly triage stream chart"></svg>
+        <svg id="claims-chart" viewBox="0 0 760 200" width="100%" height="200" role="img" aria-label="Claims amount triage chart"></svg>
       </div>
-      <table>
-        <thead>
-          <tr><th>Index</th><th>Value</th><th>Distance from Normal</th><th>Confidence</th><th>Queue Decision</th></tr>
-        </thead>
-        <tbody id="triage-table-body"></tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Claim ID</th><th>Category</th><th>Amount</th><th>Report Delay</th><th>Spread</th><th>Confidence</th><th>Decision</th><th>Notes / Flag</th></tr></thead>
+          <tbody id="claims-table-body"></tbody>
+        </table>
+      </div>
       <p id="ui-status" class="ui-status" role="status"></p>
     </section>
 
-    <section class="card" aria-labelledby="receipt-heading">
-      <h2 id="receipt-heading">2. Audit Queue &amp; Tamper-Evident SHA-256 Receipts</h2>
-      <p class="sub">Stage one or more batches, then lock a Web Crypto SHA-256 receipt. When an agent triggers this action, the browser requires your explicit confirmation first.</p>
-      <div class="controls">
-        <div class="field">
-          <label for="auditor-name">Auditor Name</label>
-          <input id="auditor-name" type="text" value="Bilal Razzaq">
-        </div>
-        <button id="sign-receipt-btn" class="btn-primary" type="button">Lock SHA-256 Receipt</button>
+    <section class="card" aria-labelledby="chain-heading">
+      <h2 id="chain-heading">2. SHA-256 Hash-Chained Audit Log</h2>
+      <p class="sub">Each committed batch links to the previous block's SHA-256 digest (<code>prevHash → hash</code>). Click <strong>Verify Chain Integrity</strong> to recompute every hash from genesis.</p>
+      <div class="toolbar">
+        <input id="auditor-name" type="text" value="Jane Patel (SIU)" aria-label="Auditor name">
+        <button id="stage-esc-btn" class="btn-secondary" type="button">Stage Escalated Claims</button>
+        <button id="commit-block-btn" class="btn-primary" type="button">Commit SHA-256 Block</button>
+        <button id="verify-chain-btn" class="btn-secondary" type="button">Verify Chain Integrity</button>
       </div>
-      <div class="two-col">
-        <div>
-          <strong>Staged Audit Queue</strong>
-          <ul id="queue-list" class="ledger"></ul>
-        </div>
-        <div>
-          <strong>Committed SHA-256 Receipts</strong>
-          <ul id="receipt-list" class="ledger"></ul>
-        </div>
-      </div>
+      <ul id="chain-list" class="ledger"></ul>
     </section>
 
-    <section class="card" aria-labelledby="bench-heading">
-      <h2 id="bench-heading">3. Verified Public Benchmarks (Strengths &amp; Honest Limits)</h2>
-      <p class="sub">Measured on documented public datasets only — including German Credit, where classical baselines still lead AXIORETH.</p>
-      <div class="controls">
-        <div class="field">
-          <label for="benchmark-select">Select Public Dataset</label>
-          <select id="benchmark-select"></select>
-        </div>
+    <section id="assistant" class="card" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">3. Open Agentic Web Assistant (3 Local Agents + Linked UK SIU Guidelines Node)</h2>
+      <div class="privacy-note">
+        <strong>Data &amp; Engine Transparency:</strong> CSV parsing, browser triage scoring, and SHA-256 hash-chaining run locally in your browser.
+        When you use the AI assistant below, your chat messages and tool results are sent to the LLM provider you configure in AI model settings.
+        This desk links to <a href="https://axioreth-ltd.github.io/axioreth-siu-guidelines/" target="_blank" rel="noopener">AXIORETH UK SIU Claims Guidelines Reference</a> via <code>links.json</code>.
       </div>
-      <p id="benchmark-summary" class="sub"></p>
-      <table>
-        <thead>
-          <tr><th>Method</th><th>PR-AUC</th><th>ROC-AUC</th><th>Latency</th><th>Throughput</th><th>Verified Note</th></tr>
-        </thead>
-        <tbody id="benchmark-body"></tbody>
-      </table>
-    </section>
-
-    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">4. Exercise the 3-Agent Network (Instant Sandbox + Full Open Agentic Web BYOK)</h2>
-      <p class="sub">
-        This site publishes <code>agent-manifest.json</code>, <code>axioreth_audit_lab.network.json</code>, and <code>site-actions.js</code> for three collaborating agents:
-        <code>axioreth_lab_assistant</code>, <code>benchmark_auditor</code>, and <code>triage_operator</code>.
-      </p>
-
-      <div class="sandbox-box">
-        <strong>Instant Judge Sandbox (No API Key Needed)</strong>
-        <p class="sub" style="margin:4px 0 10px">Click a prompt or type a command to watch the 3 agents route, call live page actions, update the chart/queue, and pop the confirmation dialog on receipt signing.</p>
-        <div class="controls" style="margin-bottom:8px">
-          <button class="btn-chip" type="button" data-sandbox-prompt="Run triage on the example server latency stream">Run server latency triage</button>
-          <button class="btn-chip" type="button" data-sandbox-prompt="Compare AXIORETH vs Isolation Forest on NAB">Compare NAB speed</button>
-          <button class="btn-chip" type="button" data-sandbox-prompt="Where do other methods beat AXIORETH on German Credit?">Show honest German Credit limit</button>
-          <button class="btn-chip" type="button" data-sandbox-prompt="Stage the example robot torque stream into the queue">Stage robot batch</button>
-          <button class="btn-chip" type="button" data-sandbox-prompt="Sign a SHA-256 audit receipt under auditor Judge Demo">Lock SHA-256 receipt (confirm modal)</button>
-        </div>
-        <div class="controls" style="margin-bottom:0">
-          <input id="sandbox-input" type="text" style="flex:1; min-width:260px" placeholder="Ask the 3-agent network (e.g. 'Run triage on soil drought' or 'Sign receipt')">
-          <button id="sandbox-run" class="btn-primary" type="button">Send to 3-Agent Network</button>
-        </div>
-        <div id="sandbox-log" class="sandbox-log"></div>
-      </div>
-
       <p id="assistant-status" role="status">Connecting the Open Agentic Web runtime…</p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
         <div class="assistant-tools">
           <div data-ns-slot="agents"></div>
           <details class="assistant-settings">
-            <summary>⚙ Full LLM Mode — AI model settings (BYOK / Otari / OpenRouter)</summary>
+            <summary>⚙ AI model settings (BYOK: Otari, OpenRouter, OpenAI, DeepSeek)</summary>
             <div data-ns-slot="settings"></div>
           </details>
         </div>
         <div data-ns-slot="chat"></div>
       </div>
+      <details class="replay-details">
+        <summary>No API key handy? View recorded real-LLM session replay (DeepSeek via Open Agentic Web runtime)</summary>
+        <div id="replay-container" style="margin-top:8px"><p class="sub">Loading recorded transcript…</p></div>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="bench-heading">
+      <h2 id="bench-heading">4. Underlying AXIORETH Python Engine Benchmarks (Honest Context)</h2>
+      <p class="sub">
+        This web app runs a lightweight browser JavaScript engine for interactive CSV review. AXIORETH's production-speed benchmarks were measured on our open-source Python engine
+        (<a href="https://github.com/axioreth-ltd/axioreth-universal-anomaly-bench" target="_blank" rel="noopener">axioreth-universal-anomaly-bench v1.3.2, MIT</a>) across 322,669 documented public observations:
+        <strong>8.33M readings/s</strong> batched on 1 CPU core (0.12 µs/reading vs 7.63 µs for Isolation Forest) on 321,206 Numenta NAB readings;
+        <strong>0.9982 PR-AUC</strong> on 463 UCI Robot Execution Failure runs; and <strong>0.7071 PR-AUC</strong> on 1,000 German Credit records (where classical RegMahalanobis 0.7343 and LOF 0.7271 still lead).
+      </p>
     </section>
 
     <footer>
-      Entrant: Bilal Razzaq (founder of AXIORETH LTD, UK Company No. 17652441, pre-revenue) · Code developed with AI coding agents under the founder's direction ·
+      Built on Axioreth's existing anomaly-detection product and public benchmarks. The implementation was produced with AI coding agents commissioned by Bilal Razzaq. ·
       <a href="https://axioreth.com/research" target="_blank" rel="noopener">axioreth.com/research</a> ·
       <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a> ·
-      <a href="./axioreth_audit_lab.network.json" target="_blank" rel="noopener">network.json</a>
+      <a href="./links.json" target="_blank" rel="noopener">links.json</a>
     </footer>
   </div>
 </body>

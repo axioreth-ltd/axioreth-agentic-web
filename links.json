@@ -1,6 +1,8 @@
 {
   "version": 1,
   "networks": {
-    "axioreth_audit_lab": {}
+    "axioreth_claims_triage": {
+      "siu_guidelines": "https://axioreth-ltd.github.io/axioreth-siu-guidelines/siu_guidelines_reference"
+    }
   }
 }

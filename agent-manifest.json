@@ -1,23 +1,23 @@
 {
-  "brand": "AXIORETH Agentic Audit & Telemetry Lab",
+  "brand": "AXIORETH Claims Triage Desk",
   "networks": [
     {
-      "name": "axioreth_audit_lab",
-      "front_man": "axioreth_lab_assistant",
-      "hocon": "./axioreth_audit_lab.network.json",
-      "description": "Inspect AXIORETH's verified CPU anomaly-detection benchmarks (322,669 public observations), run deterministic in-browser 3-tier conformal risk triage, and commit cryptographic SHA-256 audit receipts.",
+      "name": "axioreth_claims_triage",
+      "front_man": "claims_triage_assistant",
+      "hocon": "./axioreth_claims_triage.network.json",
+      "description": "Open Agentic Web desk for insurance claims and SIU analysts: triage uploaded claim CSVs into Auto-Approve, Analyst Review, and Escalate queues, consult linked UK SIU guidelines, and commit SHA-256 hash-chained audit log entries.",
       "tags": [
         "agentified-website",
-        "anomaly-detection",
-        "audit",
-        "telemetry"
+        "insurance",
+        "claims-triage",
+        "audit-chain"
       ],
       "sample_queries": [
-        "Compare AXIORETH's verified latency and PR-AUC against Isolation Forest on the Numenta Anomaly Benchmark.",
-        "Where do classical methods still beat AXIORETH in the public benchmarks?",
-        "Run 3-tier conformal triage on the UK Insurance Claim Spike preset and show the flagged records.",
-        "Stage the Robot Torque Fault scenario into the audit queue.",
-        "Commit a signed SHA-256 audit receipt for the current queue under auditor Bilal Razzaq."
+        "Summarize the loaded claims batch and list the top escalated claims.",
+        "Filter the claims table to Escalate only and explain why those claims stood out.",
+        "Check the linked UK SIU guidelines for ABI fraud benchmarks and escalation criteria.",
+        "Stage the escalated claims and commit a SHA-256 hash-chained audit block under auditor Jane Patel.",
+        "Verify the SHA-256 audit chain integrity."
       ]
     }
   ],
@@ -26,36 +26,44 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "https://axioreth-ltd.github.io"
+  ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Runs page-local deterministic audit and benchmark actions only."
+    "note": "Calls only the companion UK SIU guidelines reference node on https://axioreth-ltd.github.io plus page-local actions."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
-    "network": "axioreth_audit_lab",
-    "front_man": "axioreth_lab_assistant",
+    "network": "axioreth_claims_triage",
+    "front_man": "claims_triage_assistant",
     "available": false,
-    "reason": "This is a static Open Agentic Web bundle hosted on GitHub Pages."
+    "reason": "Static Open Agentic Web bundle hosted on GitHub Pages."
   },
   "theme": {
-    "primary": "#0ea5e9"
+    "primary": "#0284c7"
   },
   "linking": {
     "protocol": "nsdeploy-link/v1",
     "exports": [
       {
-        "network": "axioreth_audit_lab",
-        "front_man": "axioreth_lab_assistant",
+        "network": "axioreth_claims_triage",
+        "front_man": "claims_triage_assistant",
         "aliases": [
-          "axioreth_audit_lab",
-          "axioreth_lab_assistant"
+          "axioreth_claims_triage",
+          "claims_triage_assistant"
         ],
-        "url": "axioreth_audit_lab"
+        "url": "axioreth_claims_triage"
       }
     ],
-    "imports": [],
+    "imports": [
+      {
+        "name": "siu_guidelines",
+        "url": "https://axioreth-ltd.github.io/axioreth-siu-guidelines/siu_guidelines_reference",
+        "description": "UK SIU insurance fraud benchmarks (ABI 2025, LexisNexis 2023) and escalation checklists."
+      }
+    ],
     "link_updates": {
       "mode": "browser-local"
     }
@@ -73,11 +81,12 @@
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
-      "get_lab_state",
-      "compare_methods",
-      "run_triage",
-      "stage_record",
-      "commit_audit_receipt"
+      "get_claims_state",
+      "filter_queue",
+      "load_sample_batch",
+      "stage_escalations",
+      "commit_audit_block",
+      "verify_audit_chain"
     ]
   }
 }

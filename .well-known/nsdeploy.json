@@ -2,16 +2,22 @@
   "protocol": "nsdeploy-link/v1",
   "exports": [
     {
-      "network": "axioreth_audit_lab",
-      "front_man": "axioreth_lab_assistant",
+      "network": "axioreth_claims_triage",
+      "front_man": "claims_triage_assistant",
       "aliases": [
-        "axioreth_audit_lab",
-        "axioreth_lab_assistant"
+        "axioreth_claims_triage",
+        "claims_triage_assistant"
       ],
-      "url": "axioreth_audit_lab"
+      "url": "axioreth_claims_triage"
     }
   ],
-  "imports": [],
+  "imports": [
+    {
+      "name": "siu_guidelines",
+      "url": "https://axioreth-ltd.github.io/axioreth-siu-guidelines/siu_guidelines_reference",
+      "description": "UK SIU insurance fraud benchmarks (ABI 2025, LexisNexis 2023) and escalation checklists."
+    }
+  ],
   "link_updates": {
     "mode": "browser-local"
   }

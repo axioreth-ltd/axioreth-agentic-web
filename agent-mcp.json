@@ -1,7 +1,7 @@
 {
   "protocol": "nsdeploy-agent-mcp/v1",
-  "network": "axioreth_audit_lab",
-  "front_man": "axioreth_lab_assistant",
+  "network": "axioreth_claims_triage",
+  "front_man": "claims_triage_assistant",
   "available": false,
-  "reason": "This is a static Open Agentic Web bundle hosted on GitHub Pages."
+  "reason": "Static Open Agentic Web bundle hosted on GitHub Pages."
 }

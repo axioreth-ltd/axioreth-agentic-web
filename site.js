@@ -1,20 +1,19 @@
-// Boots the Open Agentic Web browser runtime in #agent-app AND binds the Zero-Key Judge Sandbox
+// Boots Cognizant's Open Agentic Web browser runtime in #agent-app (zero innerHTML with user text)
 import { App } from "./script.js";
 
 export class AssistantMount {
-  static GREETING = "Welcome to AXIORETH Agentic Audit & Telemetry Lab. Ask me to check our verified CPU benchmarks, run live 3-tier triage on an example stream, or lock a SHA-256 audit receipt.";
+  static GREETING = "Welcome to AXIORETH Claims Triage Desk. Ask me to summarize escalated claims, filter the queue, check linked UK SIU guidelines, or commit a SHA-256 hash-chained audit block.";
 
   static DIALOGS = {
-    commit_audit_receipt: {
-      title: "Lock SHA-256 audit receipt?",
-      sentence: "This permanently records the current triage batch in the on-page receipt ledger.",
-      confirm: "Lock receipt",
+    commit_audit_block: {
+      title: "Append block to SHA-256 audit chain?",
+      sentence: "This permanently appends the escalated claims batch to the on-page hash-chained audit log.",
+      confirm: "Commit block",
       decline: "Cancel"
     }
   };
 
   static async start() {
-    AssistantMount.bindSandbox();
     const status = document.querySelector("#assistant-status");
     const siteBase = new URL("./", import.meta.url).href;
     try {
@@ -29,7 +28,7 @@ export class AssistantMount {
       const needsKey = !booted.engine.mockLLM && !booted.engine.publisherFundedLLM && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       if (status) {
         status.textContent = needsKey
-          ? "Full Open Agentic Web runtime loaded. Use the Zero-Key Agent Sandbox above right now, or add your own LLM key in AI model settings below."
+          ? "Open Agentic Web runtime ready. Open AI model settings below to enter your own LLM key (Otari, OpenRouter, OpenAI, or DeepSeek) — or expand the recorded real-LLM replay below."
           : "Open Agentic Web 3-agent network connected.";
       }
       if (!needsKey) {
@@ -38,48 +37,29 @@ export class AssistantMount {
       }
       return booted.engine;
     } catch (error) {
-      if (status) status.textContent = "LLM runtime could not load. The Zero-Key Agent Sandbox and CPU workbench above remain fully functional.";
+      if (status) status.textContent = "The AI runtime could not load. The CSV triage desk and hash-chained audit log above still work.";
       console.error("Assistant startup failed", error);
       return null;
     }
-  }
-
-  static bindSandbox() {
-    const inp = document.getElementById("sandbox-input");
-    const btn = document.getElementById("sandbox-run");
-    const log = document.getElementById("sandbox-log");
-    const runPrompt = async (text) => {
-      if (!text.trim() || !log) return;
-      const out = await App.page.runLocalAgentSandbox(text, AssistantMount.review);
-      const traceHtml = out.trace.map(t => `<div class="trace-line"><code>[${t.agent}]</code> ${t.step}</div>`).join("");
-      log.innerHTML = `<div class="sandbox-turn"><div class="sandbox-q"><strong>You:</strong> ${text}</div>${traceHtml}<div class="sandbox-a"><strong>Result:</strong> ${out.answer}</div></div>` + log.innerHTML;
-    };
-    if (btn && inp) {
-      btn.addEventListener("click", () => { runPrompt(inp.value); inp.value = ""; });
-      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { runPrompt(inp.value); inp.value = ""; } });
-    }
-    document.querySelectorAll("[data-sandbox-prompt]").forEach(b => {
-      b.addEventListener("click", () => runPrompt(b.getAttribute("data-sandbox-prompt")));
-    });
   }
 
   static review(request) {
     const copy = AssistantMount.DIALOGS[request?.name];
     if (!copy) return AssistantMount.defaultReview ? AssistantMount.defaultReview(request) : Promise.resolve(true);
     const state = App.page.getState();
-    const auditor = request?.args?.auditorName || "Auditor";
-    const items = state.stagedQueue.length || (state.lastTriageSummary ? 1 : 0);
+    const auditor = String(request?.args?.auditorName || "Auditor");
+    const count = state.stagedBatch ? state.stagedBatch.claimCount : state.counts.ESCALATE;
     return new Promise((resolve) => {
       const dlg = document.createElement("dialog");
       dlg.className = "confirm-dialog";
-      dlg.innerHTML = `
-        <h3>${copy.title}</h3>
-        <p>${copy.sentence}</p>
-        <p><strong>Auditor:</strong> ${auditor} · <strong>Batches:</strong> ${items} · <strong>State:</strong> v${state.version}</p>
-        <div class="dialog-actions">
-          <button type="button" class="btn-secondary" data-choice="no">${copy.decline}</button>
-          <button type="button" class="btn-primary" data-choice="yes">${copy.confirm}</button>
-        </div>`;
+      const h3 = document.createElement("h3"); h3.textContent = copy.title;
+      const p1 = document.createElement("p"); p1.textContent = copy.sentence;
+      const p2 = document.createElement("p"); p2.textContent = `Auditor: ${auditor} · Escalated claims: ${count} · State: v${state.version}`;
+      const actions = document.createElement("div"); actions.className = "dialog-actions";
+      const noBtn = document.createElement("button"); noBtn.type = "button"; noBtn.className = "btn-secondary"; noBtn.textContent = copy.decline; noBtn.dataset.choice = "no";
+      const yesBtn = document.createElement("button"); yesBtn.type = "button"; yesBtn.className = "btn-primary"; yesBtn.textContent = copy.confirm; yesBtn.dataset.choice = "yes";
+      actions.append(noBtn, yesBtn);
+      dlg.append(h3, p1, p2, actions);
       document.body.appendChild(dlg);
       dlg.addEventListener("click", (ev) => {
         const choice = ev.target?.dataset?.choice;
