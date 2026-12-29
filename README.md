@@ -1,23 +1,30 @@
-# AXIORETH Agentic Audit & Telemetry Lab
+# AXIORETH Claims Triage Desk — Open Agentic Web Challenge
 
-**Open Agentic Web Challenge Entry** — Entrant: **Bilal Razzaq** (individual; founder of AXIORETH LTD, UK Company No. 17652441, pre-revenue).
+**Live Site:** https://axioreth-ltd.github.io/axioreth-agentic-web/  
+**Companion Peer Node (UK SIU Guidelines):** https://axioreth-ltd.github.io/axioreth-siu-guidelines/  
+**License:** MIT
 
-> **AI-Assistance Disclosure:** This project extends AXIORETH's existing anomaly-checking concept and verified public benchmarks. The code and web assets were developed with AI coding agents under Bilal Razzaq's direction and ownership.
+## Who It Is For & What It Solves
+Built for **insurance claims handlers and Special Investigations Unit (SIU) analysts** who need fast, auditable triage of incoming claim batches without sending raw spreadsheets to a proprietary backend server. In 2023, LexisNexis Risk Solutions reported that **95% of 254 UK financial firms** experienced rising financial crime compliance and screening costs.
 
-- **Live Open Agentic Website:** https://axioreth-ltd.github.io/axioreth-agentic-web/
-- **Agent Manifest:** `agent-manifest.json`
-- **3-Agent Network Spec:** `axioreth_audit_lab.network.json`
-- **Site Actions Module:** `site-actions.js`
-- **Browser Runtime:** Open Agentic Web reference browser runtime (`runtime/`, Apache 2.0)
+## Architecture (Open Agentic Web Standard)
+- **Single-Audience Client-Side Triage Desk:** Drop any claims CSV into the browser (or load the clearly labelled 30-claim synthetic illustrative sample). Auto-detects claim ID, amount, category, reporting delay, and prior-claims columns; scores each claim into **Escalate**, **Analyst Review**, or **Auto-Approve**; updates KPI cards, an SVG distribution chart, queue filter tabs, and one-click triaged CSV export.
+- **Real 3-Agent Open Agentic Web Network (`axioreth_claims_triage.network.json`):** Runs directly in the official Cognizant Open Agentic Web reference runtime (`runtime/index.js`) with three cooperating agents:
+  1. `claims_triage_assistant` (front agent)
+  2. `queue_analyst` (queue inspection, filtering, sample loading)
+  3. `audit_clerk` (staging escalations, irreversible hash-chained audit commits, chain verification)
+- **6 Grounded Site Tools (`site-actions.js`):** `get_claims_state`, `filter_queue`, `load_sample_batch`, `stage_escalations`, `commit_audit_block` (marked **irreversible** with native browser `<dialog>` confirmation), and `verify_audit_chain`.
+- **Live Cross-Site Peer Link (`links.json` + `allowed_peers`):** Connects over HTTPS with user consent to AXIORETH's companion Open Agentic Web node (`https://axioreth-ltd.github.io/axioreth-siu-guidelines/siu_guidelines_reference`), which exposes UK SIU escalation thresholds and ABI 2025 / LexisNexis 2023 reference benchmarks.
+- **SHA-256 Hash-Chained Audit Log:** Every committed triage decision appends a block chained via `prevHash → hash` from genesis (`0000...`) using Web Crypto SHA-256, with a live **"Verify Chain Integrity"** recomputation check.
 
-## What Is New for This Hackathon vs. Prior AXIORETH Work
-- **Prior AXIORETH work:** Public Python benchmark repositories (`axioreth-universal-anomaly-bench` v1.3.2 and `axioreth-eo-agri-bench` v2.1.0) and the research portal at https://axioreth.com/research.
-- **Newly built for the Open Agentic Web Challenge:**
-  1. A complete, conforming Open Agentic Website (`agent-manifest.json`, `axioreth_audit_lab.network.json`, `site-actions.js`, `links.json`, `.well-known/nsdeploy.json`, `bridge/action-bridge.html`).
-  2. A 3-agent browser network (`axioreth_lab_assistant`, `benchmark_auditor`, `triage_operator`) that runs local anomaly checks, stages audit batches, and locks Web Crypto SHA-256 receipts behind a visitor confirmation dialog.
-  3. An **Instant Judge Sandbox (no API key needed)** so any visitor or judge can exercise all three agents, live tool calls, chart updates, and confirmation modals immediately—alongside full BYOK / Otari / OpenRouter LLM settings.
-  4. A reusable MIT-licensed browser triage and receipt-signing module (`script.js` + `site-actions.js`) for any team building private-by-design agentic audit sites.
+## Data Privacy & Engine Attribution
+- **BYOK Privacy Note:** CSV parsing, scoring, charting, and SHA-256 audit chaining execute locally in your browser. When you invoke the Open Agentic Web agent runtime, your chat prompts and tool results are sent to whichever OpenAI-compatible LLM router you configure in BYOK settings (default: `https://api.otari.ai/api/v1`).
+- **Benchmark Attribution:** Published throughput and PR-AUC benchmarks (8.33M obs/s, 0.12 µs/obs on NAB; 0.9982 PR-AUC on UCI Robot; 0.7071 on German Credit where RegMahalanobis 0.7343 and LOF 0.7271 lead) are from AXIORETH's Python engine (`axioreth-universal-anomaly-bench` v1.3.2, MIT), not the lightweight browser JavaScript triage scorer in this static demo.
 
-## Important Data Disclosure
-- The four built-in workbench presets are **illustrative example data** (synthetic demo numbers, not real customer records).
-- All benchmark numbers come from documented public datasets: Numenta Anomaly Benchmark (321,206 readings), UCI Robot Execution Failures (463 runs), German Credit (1,000 records, where classical baselines still lead AXIORETH), and NASA POWER UK/EU agriculture (8,766 daily readings).
+## Conformance Verification
+Verified with Cognizant's official `conformance/check_site.mjs`:
+- **Published files (`S1, M1–M5, L1, N1–N12, F1, R1`):** All PASS (zero secrets, valid CORS, 3 agents, 6 grounded tools, verified HTTPS peer link).
+- **Chrome page checks (`P1, P3, P4, P5, P6`):** All PASS (11 model requests, grounded tool execution, irreversible `commit_audit_block` confirmation dialog, cross-site peer consent dialog, visitor key isolation).
+
+## AI-Assistance Disclosure
+Built on Axioreth's existing anomaly-detection product and public benchmarks. The implementation was produced with AI coding agents commissioned by Bilal Razzaq.
