@@ -1,29 +1,23 @@
 # AXIORETH Agentic Audit & Telemetry Lab
 
-**Open Agentic Web Challenge Submission** by **AXIORETH LTD** (UK Company No. 17652441).
+**Open Agentic Web Challenge Entry** — Entrant: **Bilal Razzaq** (individual; founder of AXIORETH LTD, UK Company No. 17652441, pre-revenue).
+
+> **AI-Assistance Disclosure:** This project extends AXIORETH's existing anomaly-checking concept and verified public benchmarks. The code and web assets were developed with AI coding agents under Bilal Razzaq's direction and ownership.
 
 - **Live Open Agentic Website:** https://axioreth-ltd.github.io/axioreth-agentic-web/
 - **Agent Manifest:** `agent-manifest.json`
-- **Agent Network Spec:** `axioreth_audit_lab.network.json`
-- **Browser Runtime:** Cognizant Open Agentic Web reference runtime (`runtime/`)
-- **Research Portal:** https://axioreth.com/research
+- **3-Agent Network Spec:** `axioreth_audit_lab.network.json`
+- **Site Actions Module:** `site-actions.js`
+- **Browser Runtime:** Open Agentic Web reference browser runtime (`runtime/`, Apache 2.0)
 
-## What it does
-1. **3-Agent Open Agentic Web Network (`axioreth_audit_lab`):**
-   - `axioreth_lab_assistant` (front agent)
-   - `benchmark_auditor` (verified public benchmark explorer — NAB, UCI Robot, German Credit, NASA POWER)
-   - `triage_operator` (live in-browser CPU anomaly triage, queue staging, and visitor-confirmed SHA-256 receipt signing)
-2. **Deterministic Zero-GPU Workbench:** Works immediately in any modern browser with zero API key and zero server cost, running split-conformal 3-tier triage (`AUTO_APPROVE`, `ANALYST_REVIEW`, `ESCALATE`) and real Web Crypto SHA-256 receipt hashing.
-3. **Full Open Agentic Web Conformance:** Includes `agent-manifest.json`, `axioreth_audit_lab.network.json`, `site-actions.js`, `links.json`, `.well-known/nsdeploy.json`, `.well-known/nsdeploy-agent.json`, `agent-mcp.json`, and `bridge/action-bridge.html`.
+## What Is New for This Hackathon vs. Prior AXIORETH Work
+- **Prior AXIORETH work:** Public Python benchmark repositories (`axioreth-universal-anomaly-bench` v1.3.2 and `axioreth-eo-agri-bench` v2.1.0) and the research portal at https://axioreth.com/research.
+- **Newly built for the Open Agentic Web Challenge:**
+  1. A complete, conforming Open Agentic Website (`agent-manifest.json`, `axioreth_audit_lab.network.json`, `site-actions.js`, `links.json`, `.well-known/nsdeploy.json`, `bridge/action-bridge.html`).
+  2. A 3-agent browser network (`axioreth_lab_assistant`, `benchmark_auditor`, `triage_operator`) that runs local anomaly checks, stages audit batches, and locks Web Crypto SHA-256 receipts behind a visitor confirmation dialog.
+  3. An **Instant Judge Sandbox (no API key needed)** so any visitor or judge can exercise all three agents, live tool calls, chart updates, and confirmation modals immediately—alongside full BYOK / Otari / OpenRouter LLM settings.
+  4. A reusable MIT-licensed browser triage and receipt-signing module (`script.js` + `site-actions.js`) for any team building private-by-design agentic audit sites.
 
-## Verified Public Benchmarks Cited
-- **Numenta Anomaly Benchmark (321,206 obs):** 0.1780 PR-AUC, 0.6224 ROC-AUC, 0.12 µs/obs (8.33M obs/s batched on 1 CPU core) vs Isolation Forest 7.63 µs/obs.
-- **UCI Robot Execution Failures (463 trajectories):** 0.9982 PR-AUC, 0.9859 ROC-AUC, 0.40 µs/traj.
-- **German Credit (1,000 records):** 0.7071 PR-AUC (honestly disclosing that RegMahalanobis 0.7343 and LOF 0.7271 lead).
-- **NASA POWER UK/EU Earth Observation (8,766 daily obs):** 6 UK/EU agricultural regions (2022–2025).
-
-## Run Locally
-```bash
-python3 -m http.server 8080
-# Open http://localhost:8080
-```
+## Important Data Disclosure
+- The four built-in workbench presets are **illustrative example data** (synthetic demo numbers, not real customer records).
+- All benchmark numbers come from documented public datasets: Numenta Anomaly Benchmark (321,206 readings), UCI Robot Execution Failures (463 runs), German Credit (1,000 records, where classical baselines still lead AXIORETH), and NASA POWER UK/EU agriculture (8,766 daily readings).

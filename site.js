@@ -1,19 +1,20 @@
-// Boots the Open Agentic Web browser runtime in #agent-app
+// Boots the Open Agentic Web browser runtime in #agent-app AND binds the Zero-Key Judge Sandbox
 import { App } from "./script.js";
 
 export class AssistantMount {
-  static GREETING = "Welcome to AXIORETH Agentic Audit & Telemetry Lab. Ask me to compare our verified CPU anomaly benchmarks, run live 3-tier conformal triage on operational telemetry, or commit a SHA-256 cryptographic audit receipt.";
+  static GREETING = "Welcome to AXIORETH Agentic Audit & Telemetry Lab. Ask me to check our verified CPU benchmarks, run live 3-tier triage on an example stream, or lock a SHA-256 audit receipt.";
 
   static DIALOGS = {
     commit_audit_receipt: {
-      title: "Commit SHA-256 audit receipt?",
-      sentence: "This will lock the staged triage batch into the on-page cryptographic receipt ledger.",
-      confirm: "Commit receipt",
-      decline: "Don't commit"
+      title: "Lock SHA-256 audit receipt?",
+      sentence: "This permanently records the current triage batch in the on-page receipt ledger.",
+      confirm: "Lock receipt",
+      decline: "Cancel"
     }
   };
 
   static async start() {
+    AssistantMount.bindSandbox();
     const status = document.querySelector("#assistant-status");
     const siteBase = new URL("./", import.meta.url).href;
     try {
@@ -28,8 +29,8 @@ export class AssistantMount {
       const needsKey = !booted.engine.mockLLM && !booted.engine.publisherFundedLLM && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       if (status) {
         status.textContent = needsKey
-          ? "Open Agentic Web runtime ready. Add your LLM provider key in AI model settings below to chat with the 3-agent network — or use the deterministic CPU workbench above with zero API key."
-          : "Open Agentic Web 3-agent network connected to this page.";
+          ? "Full Open Agentic Web runtime loaded. Use the Zero-Key Agent Sandbox above right now, or add your own LLM key in AI model settings below."
+          : "Open Agentic Web 3-agent network connected.";
       }
       if (!needsKey) {
         const first = document.querySelector("#ns-msgs .ns-msg.bot");
@@ -37,10 +38,29 @@ export class AssistantMount {
       }
       return booted.engine;
     } catch (error) {
-      if (status) status.textContent = "The assistant could not load. You can still use the deterministic CPU workbench above.";
+      if (status) status.textContent = "LLM runtime could not load. The Zero-Key Agent Sandbox and CPU workbench above remain fully functional.";
       console.error("Assistant startup failed", error);
       return null;
     }
+  }
+
+  static bindSandbox() {
+    const inp = document.getElementById("sandbox-input");
+    const btn = document.getElementById("sandbox-run");
+    const log = document.getElementById("sandbox-log");
+    const runPrompt = async (text) => {
+      if (!text.trim() || !log) return;
+      const out = await App.page.runLocalAgentSandbox(text, AssistantMount.review);
+      const traceHtml = out.trace.map(t => `<div class="trace-line"><code>[${t.agent}]</code> ${t.step}</div>`).join("");
+      log.innerHTML = `<div class="sandbox-turn"><div class="sandbox-q"><strong>You:</strong> ${text}</div>${traceHtml}<div class="sandbox-a"><strong>Result:</strong> ${out.answer}</div></div>` + log.innerHTML;
+    };
+    if (btn && inp) {
+      btn.addEventListener("click", () => { runPrompt(inp.value); inp.value = ""; });
+      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { runPrompt(inp.value); inp.value = ""; } });
+    }
+    document.querySelectorAll("[data-sandbox-prompt]").forEach(b => {
+      b.addEventListener("click", () => runPrompt(b.getAttribute("data-sandbox-prompt")));
+    });
   }
 
   static review(request) {
