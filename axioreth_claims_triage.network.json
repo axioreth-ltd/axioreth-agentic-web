@@ -1,11 +1,11 @@
 {
   "metadata": {
-    "description": "Open Agentic Web desk for insurance claims and SIU analysts: triage uploaded claim CSVs into Auto-Approve, Analyst Review, and Escalate queues, consult linked UK SIU guidelines, and commit SHA-256 hash-chained audit log entries.",
+    "description": "Open Agentic Web desk for insurance claims and SIU analysts: triage uploaded claim CSVs into Auto-Approve, Analyst Review, and Escalate queues, consult the linked illustrative UK SIU reference node, and commit SHA-256 hash-chained audit log entries.",
     "sample_queries": [
       "Summarize the loaded claims batch and list the top escalated claims.",
       "Filter the claims table to Escalate only and explain why those claims stood out.",
-      "Check the linked UK SIU guidelines for ABI fraud benchmarks and escalation criteria.",
-      "Stage the escalated claims and commit a SHA-256 hash-chained audit block under auditor Jane Patel.",
+      "Check the linked illustrative UK SIU reference node for ABI fraud benchmarks and escalation criteria.",
+      "Stage the escalated claims and commit a SHA-256 hash-chained audit block under the auditor name entered on the page.",
       "Verify the SHA-256 audit chain integrity."
     ]
   },
@@ -44,7 +44,7 @@
           ]
         }
       },
-      "instructions": "You are the assistant on {site_name}, built for insurance claims handlers and SIU analysts.\n{grounding_rules}\n{result_rules}\nHow to work:\n- Delegate batch inspection, filtering, and sample loading to queue_analyst.\n- Delegate staging escalated claims, committing SHA-256 hash-chained audit blocks, and verifying chain integrity to audit_clerk.\n- For UK insurance fraud benchmarks (ABI 2025, LexisNexis 2023) or SIU escalation checklists, call the linked partner network https://axioreth-ltd.github.io/axioreth-siu-guidelines/siu_guidelines_reference with a short question under 120 characters.\n- Reply concisely in plain English. Do not ask the visitor to confirm an irreversible action in chat; the browser dialog handles confirmation.",
+      "instructions": "You are the assistant on {site_name}, built for insurance claims handlers and SIU analysts.\n{grounding_rules}\n{result_rules}\nHow to work:\n- Delegate batch inspection, filtering, and sample loading to queue_analyst.\n- Delegate staging escalated claims, committing SHA-256 hash-chained audit blocks, and verifying chain integrity to audit_clerk.\n- For published UK insurance fraud benchmarks (ABI 2025, LexisNexis 2023) or AXIORETH's illustrative SIU escalation checklist, call the linked partner network https://axioreth-ltd.github.io/axioreth-siu-guidelines/siu_guidelines_reference with a short question under 120 characters.\n- Reply concisely in plain English. Do not ask the visitor to confirm an irreversible action in chat; the browser dialog handles confirmation.",
       "tools": [
         "queue_analyst",
         "audit_clerk",

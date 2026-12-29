@@ -16,7 +16,7 @@
         "Summarize the loaded claims batch and list the top escalated claims.",
         "Filter the claims table to Escalate only and explain why those claims stood out.",
         "Check the linked UK SIU guidelines for ABI fraud benchmarks and escalation criteria.",
-        "Stage the escalated claims and commit a SHA-256 hash-chained audit block under auditor Jane Patel.",
+        "Stage the escalated claims and commit a SHA-256 hash-chained audit block under the auditor name entered on the page.",
         "Verify the SHA-256 audit chain integrity."
       ]
     }
@@ -61,7 +61,7 @@
       {
         "name": "siu_guidelines",
         "url": "https://axioreth-ltd.github.io/axioreth-siu-guidelines/siu_guidelines_reference",
-        "description": "UK SIU insurance fraud benchmarks (ABI 2025, LexisNexis 2023) and escalation checklists."
+        "description": "Illustrative AXIORETH reference: published UK insurance fraud benchmarks (ABI 2025, LexisNexis 2023) and AXIORETH's own illustrative escalation checklist."
       }
     ],
     "link_updates": {

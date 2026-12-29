@@ -28,7 +28,7 @@ export class AssistantMount {
       const needsKey = !booted.engine.mockLLM && !booted.engine.publisherFundedLLM && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       if (status) {
         status.textContent = needsKey
-          ? "Open Agentic Web runtime ready. Open AI model settings below to enter your own LLM key (Otari, OpenRouter, OpenAI, or DeepSeek) — or expand the recorded real-LLM replay below."
+          ? "Open Agentic Web runtime ready. Open AI model settings below to enter your own LLM key (Otari, OpenRouter, Google AI Studio, Groq, or OpenAI)."
           : "Open Agentic Web 3-agent network connected.";
       }
       if (!needsKey) {

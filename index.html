@@ -16,7 +16,7 @@
       <h1>Triage Insurance Claim Batches in Seconds — With Linked Open Agentic Web Agents</h1>
       <p class="lead">
         Upload any claims CSV to sort routine payouts from high-risk anomalies (<strong>Auto-Approve</strong>, <strong>Analyst Review</strong>, <strong>Escalate</strong>),
-        consult our linked UK SIU Guidelines agentic node, and lock escalated batches into a verifiable <strong>SHA-256 hash-chained audit log</strong>.
+        consult our linked illustrative UK SIU reference agentic node, and lock escalated batches into a verifiable <strong>SHA-256 hash-chained audit log</strong>.
       </p>
       <div class="stat-row">
         <div class="stat-pill"><strong>£1.34B UK Fraud (2025)</strong><span>Detected by UK insurers, +14% vs £1.18B in 2024 (ABI)</span></div>
@@ -63,7 +63,7 @@
       <h2 id="chain-heading">2. SHA-256 Hash-Chained Audit Log</h2>
       <p class="sub">Each committed batch links to the previous block's SHA-256 digest (<code>prevHash → hash</code>). Click <strong>Verify Chain Integrity</strong> to recompute every hash from genesis.</p>
       <div class="toolbar">
-        <input id="auditor-name" type="text" value="Jane Patel (SIU)" aria-label="Auditor name">
+        <input id="auditor-name" type="text" value="Example auditor (SIU)" aria-label="Auditor name">
         <button id="stage-esc-btn" class="btn-secondary" type="button">Stage Escalated Claims</button>
         <button id="commit-block-btn" class="btn-primary" type="button">Commit SHA-256 Block</button>
         <button id="verify-chain-btn" class="btn-secondary" type="button">Verify Chain Integrity</button>
@@ -84,16 +84,12 @@
         <div class="assistant-tools">
           <div data-ns-slot="agents"></div>
           <details class="assistant-settings">
-            <summary>⚙ AI model settings (BYOK: Otari, OpenRouter, OpenAI, DeepSeek)</summary>
+            <summary>⚙ AI model settings (BYOK: Otari, OpenRouter, Google AI Studio, Groq, OpenAI)</summary>
             <div data-ns-slot="settings"></div>
           </details>
         </div>
         <div data-ns-slot="chat"></div>
       </div>
-      <details class="replay-details">
-        <summary>No API key handy? View recorded real-LLM session replay (DeepSeek via Open Agentic Web runtime)</summary>
-        <div id="replay-container" style="margin-top:8px"><p class="sub">Loading recorded transcript…</p></div>
-      </details>
     </section>
 
     <section class="card" aria-labelledby="bench-heading">

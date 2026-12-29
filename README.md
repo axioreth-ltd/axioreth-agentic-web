@@ -14,7 +14,7 @@ Built for **insurance claims handlers and Special Investigations Unit (SIU) anal
   2. `queue_analyst` (queue inspection, filtering, sample loading)
   3. `audit_clerk` (staging escalations, irreversible hash-chained audit commits, chain verification)
 - **6 Grounded Site Tools (`site-actions.js`):** `get_claims_state`, `filter_queue`, `load_sample_batch`, `stage_escalations`, `commit_audit_block` (marked **irreversible** with native browser `<dialog>` confirmation), and `verify_audit_chain`.
-- **Live Cross-Site Peer Link (`links.json` + `allowed_peers`):** Connects over HTTPS with user consent to AXIORETH's companion Open Agentic Web node (`https://axioreth-ltd.github.io/axioreth-siu-guidelines/siu_guidelines_reference`), which exposes UK SIU escalation thresholds and ABI 2025 / LexisNexis 2023 reference benchmarks.
+- **Live Cross-Site Peer Link (`links.json` + `allowed_peers`):** Connects over HTTPS with user consent to AXIORETH's companion Open Agentic Web node (`https://axioreth-ltd.github.io/axioreth-siu-guidelines/siu_guidelines_reference`), which exposes published ABI 2025 / LexisNexis 2023 UK insurance fraud benchmarks and AXIORETH's own illustrative SIU escalation checklist (labelled illustrative; not an official UK SIU guideline).
 - **SHA-256 Hash-Chained Audit Log:** Every committed triage decision appends a block chained via `prevHash → hash` from genesis (`0000...`) using Web Crypto SHA-256, with a live **"Verify Chain Integrity"** recomputation check.
 
 ## Data Privacy & Engine Attribution
