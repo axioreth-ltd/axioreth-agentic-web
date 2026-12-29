@@ -144,16 +144,25 @@ class ClaimsTriageDesk {
       const ge = allDevs.filter(d => d >= deviation).length;
       const rarity = (ge + 1) / (allDevs.length + 1);
       const confidencePct = Number((Math.max(0, Math.min(1, 1 - rarity)) * 100).toFixed(1));
+      // Plain ratio of the claim amount to the batch median, shown to visitors and agents.
+      const ratioToMedian = med > 0 ? r.amount / med : 0;
+      const lateReport = r.daysToReport !== null && Number.isFinite(r.daysToReport) && r.daysToReport >= 30;
+      const repeatClaimant = r.priorClaims !== null && Number.isFinite(r.priorClaims) && r.priorClaims >= 2;
       let tier = "AUTO_APPROVE";
-      let reason = "Within normal claim range";
-      if (deviation >= 4.0 && rarity <= Math.max(0.20, this.alpha * 2)) {
+      // Every claim at or beyond 4 robust spreads from the median is escalated, however many such claims a batch has.
+      if (deviation >= 4.0) {
         tier = "ESCALATE";
-        reason = `${deviation.toFixed(1)}× spread above batch median (£${med.toLocaleString()})`;
-      } else if (deviation >= 2.2 || (r.priorClaims !== null && r.priorClaims >= 2 && deviation >= 1.5)) {
+      } else if (deviation >= 2.2 || (repeatClaimant && deviation >= 1.5)) {
         tier = "ANALYST_REVIEW";
-        reason = `Elevated amount (${deviation.toFixed(1)}× spread above median)`;
       }
-      return { ...r, deviation: Number(deviation.toFixed(2)), confidencePct, tier, reason };
+      let reason = "Within normal claim range";
+      if (tier !== "AUTO_APPROVE") {
+        const parts = [`${ratioToMedian.toFixed(1)}× the £${med.toLocaleString()} batch median`];
+        if (r.daysToReport !== null && Number.isFinite(r.daysToReport)) parts.push(lateReport ? `late report (${r.daysToReport} days)` : `reported after ${r.daysToReport} day${r.daysToReport === 1 ? "" : "s"}`);
+        if (r.priorClaims !== null && Number.isFinite(r.priorClaims)) parts.push(`${r.priorClaims} prior claim${r.priorClaims === 1 ? "" : "s"}`);
+        reason = (tier === "ANALYST_REVIEW" ? "Elevated: " : "") + parts.join("; ");
+      }
+      return { ...r, deviation: Number(deviation.toFixed(2)), ratioToMedian: Number(ratioToMedian.toFixed(2)), confidencePct, tier, reason };
     });
 
     this.elapsedUs = Number(Math.max(0.1, (performance.now() - t0) * 1000).toFixed(1));
@@ -189,7 +198,7 @@ class ClaimsTriageDesk {
     this.filterTier = t;
     this.render();
     const shown = t === "ALL" ? this.claims : this.claims.filter(c => c.tier === t);
-    return { ok: true, filterTier: t, matchingCount: shown.length, matchingClaims: shown.slice(0, 12).map(c => ({ claimId: c.claimId, category: c.category, amount: c.amount, tier: c.tier, reason: c.reason })) };
+    return { ok: true, filterTier: t, matchingCount: shown.length, matchingClaims: shown.slice(0, 12).map(c => ({ claimId: c.claimId, category: c.category, amount: c.amount, ratioToMedian: c.ratioToMedian, daysToReport: c.daysToReport, priorClaims: c.priorClaims, tier: c.tier, reason: c.reason, notes: c.notes })) };
   }
 
   stageEscalations(note) {
@@ -282,7 +291,7 @@ class ClaimsTriageDesk {
       baselineMedianAmount: this.baselineMedian,
       counts: this.counts,
       totalEscalatedExposure: Number(escalated.reduce((s, c) => s + c.amount, 0).toFixed(2)),
-      escalatedClaims: escalated.map(c => ({ claimId: c.claimId, category: c.category, amount: c.amount, daysToReport: c.daysToReport, priorClaims: c.priorClaims, reason: c.reason, notes: c.notes })),
+      escalatedClaims: escalated.map(c => ({ claimId: c.claimId, category: c.category, amount: c.amount, ratioToMedian: c.ratioToMedian, daysToReport: c.daysToReport, priorClaims: c.priorClaims, reason: c.reason, notes: c.notes })),
       stagedBatch: this.stagedBatch,
       auditChainLength: this.auditChain.length,
       latestBlockHash: this.auditChain.length ? this.auditChain[this.auditChain.length - 1].hash : null,
@@ -291,10 +300,10 @@ class ClaimsTriageDesk {
   }
 
   exportTriagedCSV() {
-    const headers = ["claim_id", "category", "amount", "days_to_report", "prior_claims", "deviation_x", "confidence_pct", "tier", "reason"];
+    const headers = ["claim_id", "category", "amount", "days_to_report", "prior_claims", "ratio_to_median", "robust_deviation", "confidence_pct", "tier", "reason"];
     const lines = [headers.join(",")];
     for (const c of this.claims) {
-      lines.push([c.claimId, c.category, c.amount, c.daysToReport ?? "", c.priorClaims ?? "", c.deviation, c.confidencePct, c.tier, `"${c.reason.replace(/"/g, '""')}"`].join(","));
+      lines.push([c.claimId, c.category, c.amount, c.daysToReport ?? "", c.priorClaims ?? "", c.ratioToMedian, c.deviation, c.confidencePct, c.tier, `"${c.reason.replace(/"/g, '""')}"`].join(","));
     }
     const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
@@ -427,12 +436,12 @@ class ClaimsTriageDesk {
         tr.appendChild(el("td", {}, c.category));
         tr.appendChild(el("td", {}, "£" + c.amount.toLocaleString()));
         tr.appendChild(el("td", {}, c.daysToReport !== null ? c.daysToReport + "d" : "—"));
-        tr.appendChild(el("td", {}, c.deviation + "×"));
+        tr.appendChild(el("td", {}, c.ratioToMedian.toFixed(1) + "×"));
         tr.appendChild(el("td", {}, c.confidencePct + "%"));
         const tdBadge = el("td");
         tdBadge.appendChild(el("span", { class: "badge " + c.tier.toLowerCase() }, c.tier.replace("_", " ")));
         tr.appendChild(tdBadge);
-        tr.appendChild(el("td", { class: "muted" }, c.notes || c.reason));
+        tr.appendChild(el("td", { class: "muted" }, c.tier === "AUTO_APPROVE" ? (c.notes || c.reason) : c.reason + (c.notes ? " — " + c.notes : "")));
         tbody.appendChild(tr);
       }
     }
